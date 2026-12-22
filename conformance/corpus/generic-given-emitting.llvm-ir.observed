@@ -1,0 +1,238 @@
+; ModuleID = 'Test'
+source_filename = "Test"
+
+%"$htwh" = type { i64 }
+%"$hpTcTM6TestUogenericgivenemittingC3P1gcTK2$jJ6J" = type { ptr, ptr }
+%"$htR5" = type <{}>
+%"$hpTcTR0U9MovableC101gcTK1" = type { ptr, ptr }
+
+@"$hsTR2" = private constant { %"$htwh", i64 } { %"$htwh" { i64 524296 }, i64 0 }, align 8
+@"$hpTsTM6TestUogenericgivenemittingS3B1sTR2$jJ6J" = private constant { %"$htwh", i64 } { %"$htwh" { i64 524296 }, i64 0 }, align 8
+
+define private void @"$hM6TestUogenericgivenemittingF06mainlT01tR50tR5$fJ6J"() {
+  %1 = alloca { {}, [1 x ptr] }, align 8
+  %2 = alloca {}, align 8
+  %3 = getelementptr inbounds { {}, [1 x ptr] }, ptr %1, i32 0, i32 1, i32 0
+  store ptr %2, ptr %3, align 8
+  %4 = call i32 @"$hR0UbGeneratedcDpTcTR0U9MovableC111sTR20"(ptr @"$hlPM6TestUogenericgivenemittingF06mainlT01tR50tR50$hJ6J", ptr %1)
+  br label %5
+
+5:                                                ; preds = %0
+  ret void
+}
+
+define private i32 @"$hlPM6TestUogenericgivenemittingF06mainlT01tR50tR50$hJ6J"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca { ptr, ptr, ptr }, align 8
+  %6 = alloca { {}, [2 x ptr] }, align 8
+  %7 = getelementptr inbounds { {}, [1 x ptr] }, ptr %1, i32 0, i32 1
+  %8 = load [1 x ptr], ptr %7, align 8
+  %9 = extractvalue [1 x ptr] %8, 0
+  br label %10
+
+10:                                               ; preds = %4
+  %11 = getelementptr inbounds { {}, [2 x ptr] }, ptr %6, i32 0, i32 1, i32 0
+  store ptr %9, ptr %11, align 8
+  %12 = getelementptr inbounds { {}, [2 x ptr] }, ptr %6, i32 0, i32 1, i32 1
+  %13 = insertvalue { ptr, ptr, ptr } poison, ptr %0, 0
+  %14 = insertvalue { ptr, ptr, ptr } %13, ptr %2, 1
+  %15 = insertvalue { ptr, ptr, ptr } %14, ptr %3, 2
+  store { ptr, ptr, ptr } %15, ptr %5, align 8
+  store ptr %5, ptr %12, align 8
+  %16 = call i32 @"$heFM6TestUogenericgivenemittingcDuT1guTrKG3KiT1pTcTR0U9MovableC131L3pTcTK1C3P1pTsTK1S3B1L31rKbD104j$hJ6JPpA"(ptr @"$hsTR2", ptr %0, ptr @"$hlPM6TestUogenericgivenemittingF06mainlT01tR50tR53$hJ6J", ptr %6)
+  br label %17
+
+17:                                               ; preds = %10
+  ret i32 %16
+}
+
+define private i32 @"$hlPM6TestUogenericgivenemittingF06mainlT01tR50tR53$hJ6J"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = getelementptr inbounds { {}, [2 x ptr] }, ptr %1, i32 0, i32 1
+  %6 = load [2 x ptr], ptr %5, align 8
+  %7 = extractvalue [2 x ptr] %6, 0
+  %8 = extractvalue [2 x ptr] %6, 1
+  %9 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %8, i32 0, i32 0
+  %10 = load ptr, ptr %9, align 8
+  br label %11
+
+11:                                               ; preds = %4
+  call void @"$heFM6TestUogenericgivenemittingF03guT1guTrKG3TiT1pTcTK1C3P1L3lT01tR50tR5$hJ6J"(ptr @"$hpTsTM6TestUogenericgivenemittingS3B1sTR2$jJ6J", ptr %0)
+  call void %2(ptr %3)
+  %12 = getelementptr inbounds { {}, [2 x ptr] }, ptr %1, i32 0, i32 1, i32 1
+  %13 = load ptr, ptr %12, align 8
+  %14 = load { ptr, ptr, ptr }, ptr %13, align 8
+  %15 = extractvalue { ptr, ptr, ptr } %14, 1
+  %16 = extractvalue { ptr, ptr, ptr } %14, 2
+  call void %15(ptr %16)
+  ret i32 0
+}
+
+define private void @"$heFM6TestUogenericgivenemittingF03guT1guTrKG3TiT1pTcTK1C3P1L3lT01tR50tR5$hJ6J"(ptr %0, ptr %1) {
+  %3 = alloca {}, align 8
+  ret void
+}
+
+define private i32 @"$heFM6TestUogenericgivenemittingcDuT1guTrKG3KiT1pTcTR0U9MovableC131L3pTcTK1C3P1pTsTK1S3B1L31rKbD104j$hJ6JPpA"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca { {}, [3 x ptr] }, align 8
+  %6 = alloca [32 x i8], align 16
+  %7 = alloca {}, align 8
+  %8 = getelementptr inbounds nuw %"$hpTcTM6TestUogenericgivenemittingC3P1gcTK2$jJ6J", ptr %6, i32 0, i32 0
+  store ptr @"$haFeFmFM6TestUogenericgivenemittingC3PbF03fbTlT0gtR526selfgcTK20L3tR56vD2cDuT1guTK1cDuT1guTrKG3KiT1pTcTR0U9MovableC161L9pTcTK21pTsTK1S3B1L91rKbD104jG15Lj1Kl1Lh0$lJ6JQ07A", ptr %8, align 8
+  %9 = getelementptr inbounds nuw %"$hpTcTM6TestUogenericgivenemittingC3P1gcTK2$jJ6J", ptr %6, i32 0, i32 1
+  store ptr @"$haFeFmFM6TestUogenericgivenemittingC3PbF03fbTlT0gtR526selfgcTK20L3tR56vD4cDuT1guTK1cDuT1guTrKG3KiT1pTcTR0U9MovableC161L9pTcTK21pTsTK1S3B1L91rKbD104jG15Lj1Kl1Lh0$lJ6JQ07A", ptr %9, align 8
+  %10 = getelementptr inbounds [32 x i8], ptr %6, i32 0
+  %11 = getelementptr inbounds i8, ptr %10, i32 16
+  store ptr %1, ptr %11, align 8
+  %12 = getelementptr inbounds i8, ptr %10, i32 24
+  store ptr %0, ptr %12, align 8
+  %13 = getelementptr inbounds { {}, [3 x ptr] }, ptr %5, i32 0, i32 1, i32 0
+  store ptr %0, ptr %13, align 8
+  %14 = getelementptr inbounds { {}, [3 x ptr] }, ptr %5, i32 0, i32 1, i32 1
+  store ptr %1, ptr %14, align 8
+  %15 = getelementptr inbounds { {}, [3 x ptr] }, ptr %5, i32 0, i32 1, i32 2
+  store ptr %10, ptr %15, align 8
+  %16 = call i32 %2(ptr %10, ptr %3, ptr @"$hlFeFM6TestUogenericgivenemittingcDuT1guTrKG3KiT1pTcTR0U9MovableC131L3pTcTK1C3P1pTsTK1S3B1L31rKbD104j0$jJ6JPpA", ptr %5)
+  ret i32 %16
+}
+
+declare i32 @"$hR0UbGeneratedcDpTcTR0U9MovableC111sTR20"(ptr, ptr)
+
+define i32 @main() {
+  call void @"$hM6TestUogenericgivenemittingF06mainlT01tR50tR5$fJ6J"()
+  ret i32 0
+}
+
+define private void @"$haFeFmFM6TestUogenericgivenemittingC3PbF03fbTlT0gtR526selfgcTK20L3tR56vD2cDuT1guTK1cDuT1guTrKG3KiT1pTcTR0U9MovableC161L9pTcTK21pTsTK1S3B1L91rKbD104jG15Lj1Kl1Lh0$lJ6JQ07A"(ptr %0, ptr %1, ptr %2) {
+  %4 = alloca {}, align 8
+  %5 = getelementptr inbounds %"$hpTcTM6TestUogenericgivenemittingC3P1gcTK2$jJ6J", ptr %0, i32 1
+  %6 = getelementptr inbounds ptr, ptr %5, i32 1
+  %7 = load ptr, ptr %6, align 8
+  call void @"$heFmFM6TestUogenericgivenemittingC3PbF03fbTlT0gtR526selfgcTK20L3tR56vD2cDuT1guTK1cDuT1guTrKG3KiT1pTcTR0U9MovableC161L9pTcTK21pTsTK1S3B1L91rKbD104jG15Lj1Kl1Lh$jJ6JQ07A"(ptr %7, ptr %0, ptr %1, ptr %2)
+  ret void
+}
+
+define private void @"$haFeFmFM6TestUogenericgivenemittingC3PbF03fbTlT0gtR526selfgcTK20L3tR56vD4cDuT1guTK1cDuT1guTrKG3KiT1pTcTR0U9MovableC161L9pTcTK21pTsTK1S3B1L91rKbD104jG15Lj1Kl1Lh0$lJ6JQ07A"(ptr %0, ptr %1, ptr %2) {
+  %4 = alloca {}, align 8
+  %5 = getelementptr inbounds %"$hpTcTM6TestUogenericgivenemittingC3P1gcTK2$jJ6J", ptr %0, i32 1
+  %6 = getelementptr inbounds ptr, ptr %5, i32 1
+  %7 = load ptr, ptr %6, align 8
+  call void @"$heFmFM6TestUogenericgivenemittingC3PbF03fbTlT0gtR526selfgcTK20L3tR56vD4cDuT1guTK1cDuT1guTrKG3KiT1pTcTR0U9MovableC161L9pTcTK21pTsTK1S3B1L91rKbD104jG15Lj1Kl1Lh$jJ6JQ07A"(ptr %7, ptr %0, ptr %1, ptr %2)
+  ret void
+}
+
+define private void @"$hlFeFM6TestUogenericgivenemittingcDuT1guTrKG3KiT1pTcTR0U9MovableC131L3pTcTK1C3P1pTsTK1S3B1L31rKbD104j0$jJ6JPpA"(ptr %0) {
+  %2 = getelementptr inbounds { {}, [3 x ptr] }, ptr %0, i32 0, i32 1
+  %3 = load [3 x ptr], ptr %2, align 8
+  %4 = extractvalue [3 x ptr] %3, 0
+  %5 = extractvalue [3 x ptr] %3, 1
+  %6 = extractvalue [3 x ptr] %3, 2
+  br label %7
+
+7:                                                ; preds = %1
+  ret void
+}
+
+define private void @"$heFmFM6TestUogenericgivenemittingC3PbF03fbTlT0gtR526selfgcTK20L3tR56vD2cDuT1guTK1cDuT1guTrKG3KiT1pTcTR0U9MovableC161L9pTcTK21pTsTK1S3B1L91rKbD104jG15Lj1Kl1Lh$jJ6JQ07A"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca {}, align 8
+  %6 = getelementptr inbounds %"$hpTcTM6TestUogenericgivenemittingC3P1gcTK2$jJ6J", ptr %1, i32 1
+  %7 = getelementptr inbounds ptr, ptr %6, i32 0
+  %8 = load ptr, ptr %7, align 8
+  call void @"$heFM6TestUogenericgivenemittingcDuT1guTrKG3KiT1pTcTR0U9MovableC131L3pTcTK1C3P1pTsTK1S3B1L31rKbD104jbF03fbTlT0gtR526selfLc0LctR56vD2$hJ6JPpA"(ptr %0, ptr %8, ptr %2, ptr %3)
+  ret void
+}
+
+define private void @"$heFM6TestUogenericgivenemittingcDuT1guTrKG3KiT1pTcTR0U9MovableC131L3pTcTK1C3P1pTsTK1S3B1L31rKbD104jbF03fbTlT0gtR526selfLc0LctR56vD2$hJ6JPpA"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca %"$htR5", align 1
+  %6 = alloca %"$htR5", align 1
+  %7 = alloca i64, align 8
+  %8 = alloca [16 x i8], align 8
+  %9 = alloca {}, align 8
+  %10 = ptrtoint ptr %0 to i64
+  store i64 %10, ptr %7, align 8
+  call void @"$htCuT1gnT0pTsTM6TestUogenericgivenemittingS3B1L0$sJ6J"(ptr %8, ptr %7)
+  %11 = load i64, ptr %0, align 4
+  %12 = ashr i64 %11, 16
+  %13 = alloca i8, i64 %12, align 16
+  %14 = getelementptr inbounds i8, ptr %8, i32 8
+  %15 = getelementptr inbounds i64, ptr %14, i32 0
+  %16 = load i64, ptr %15, align 4
+  %17 = getelementptr inbounds i8, ptr %3, i64 %16
+  %18 = getelementptr inbounds %"$hpTcTR0U9MovableC101gcTK1", ptr %1, i32 0, i32 0
+  %19 = load ptr, ptr %18, align 8
+  call void %19(ptr %1, ptr %13, ptr %17)
+  %20 = getelementptr inbounds i8, ptr %8, i32 8
+  %21 = getelementptr inbounds i64, ptr %20, i32 0
+  %22 = load i64, ptr %21, align 4
+  %23 = getelementptr inbounds i8, ptr %2, i64 %22
+  %24 = getelementptr inbounds %"$hpTcTR0U9MovableC101gcTK1", ptr %1, i32 0, i32 0
+  %25 = load ptr, ptr %24, align 8
+  call void %25(ptr %1, ptr %23, ptr %13)
+  ret void
+}
+
+define private void @"$heFmFM6TestUogenericgivenemittingC3PbF03fbTlT0gtR526selfgcTK20L3tR56vD4cDuT1guTK1cDuT1guTrKG3KiT1pTcTR0U9MovableC161L9pTcTK21pTsTK1S3B1L91rKbD104jG15Lj1Kl1Lh$jJ6JQ07A"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca {}, align 8
+  %6 = getelementptr inbounds %"$hpTcTM6TestUogenericgivenemittingC3P1gcTK2$jJ6J", ptr %1, i32 1
+  %7 = getelementptr inbounds ptr, ptr %6, i32 0
+  %8 = load ptr, ptr %7, align 8
+  call void @"$heFM6TestUogenericgivenemittingcDuT1guTrKG3KiT1pTcTR0U9MovableC131L3pTcTK1C3P1pTsTK1S3B1L31rKbD104jbF03fbTlT0gtR526selfLc0LctR56vD4$hJ6JPpA"(ptr %0, ptr %8, ptr %2, ptr %3)
+  ret void
+}
+
+define private void @"$heFM6TestUogenericgivenemittingcDuT1guTrKG3KiT1pTcTR0U9MovableC131L3pTcTK1C3P1pTsTK1S3B1L31rKbD104jbF03fbTlT0gtR526selfLc0LctR56vD4$hJ6JPpA"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca %"$htR5", align 1
+  %6 = alloca %"$htR5", align 1
+  %7 = alloca i64, align 8
+  %8 = alloca [16 x i8], align 8
+  %9 = alloca {}, align 8
+  %10 = ptrtoint ptr %0 to i64
+  store i64 %10, ptr %7, align 8
+  call void @"$htCuT1gnT0pTsTM6TestUogenericgivenemittingS3B1L0$sJ6J"(ptr %8, ptr %7)
+  %11 = load i64, ptr %0, align 4
+  %12 = ashr i64 %11, 16
+  %13 = alloca i8, i64 %12, align 16
+  %14 = getelementptr inbounds i8, ptr %8, i32 8
+  %15 = getelementptr inbounds i64, ptr %14, i32 0
+  %16 = load i64, ptr %15, align 4
+  %17 = getelementptr inbounds i8, ptr %3, i64 %16
+  %18 = getelementptr inbounds %"$hpTcTR0U9MovableC101gcTK1", ptr %1, i32 0, i32 0
+  %19 = load ptr, ptr %18, align 8
+  call void %19(ptr %1, ptr %13, ptr %17)
+  %20 = getelementptr inbounds i8, ptr %8, i32 8
+  %21 = getelementptr inbounds i64, ptr %20, i32 0
+  %22 = load i64, ptr %21, align 4
+  %23 = getelementptr inbounds i8, ptr %2, i64 %22
+  %24 = getelementptr inbounds %"$hpTcTR0U9MovableC101gcTK1", ptr %1, i32 0, i32 1
+  %25 = load ptr, ptr %24, align 8
+  call void %25(ptr %1, ptr %23, ptr %13)
+  ret void
+}
+
+define private void @"$htCuT1gnT0pTsTM6TestUogenericgivenemittingS3B1L0$sJ6J"(ptr %0, ptr %1) {
+  %3 = getelementptr inbounds ptr, ptr %1, i32 0
+  %4 = load i64, ptr %3, align 4
+  %5 = getelementptr inbounds i8, ptr %0, i32 8
+  %6 = trunc i64 %4 to i1
+  br i1 %6, label %9, label %7
+
+7:                                                ; preds = %2
+  %8 = inttoptr i64 %4 to ptr
+  br label %17
+
+9:                                                ; preds = %2
+  %10 = sub nsw i64 %4, 1
+  %11 = inttoptr i64 %10 to ptr
+  %12 = load ptr, ptr %11, align 8
+  %13 = getelementptr inbounds i8, ptr %11, i32 8
+  %14 = load i64, ptr %13, align 4
+  %15 = alloca i8, i64 %14, align 8
+  %16 = getelementptr inbounds i64, ptr %13, i32 1
+  call void %12(ptr %15, ptr %16)
+  br label %17
+
+17:                                               ; preds = %9, %7
+  %18 = phi ptr [ %8, %7 ], [ %15, %9 ]
+  %19 = load i64, ptr %18, align 4
+  store i64 %19, ptr %0, align 8
+  store i64 0, ptr %5, align 8
+  ret void
+}

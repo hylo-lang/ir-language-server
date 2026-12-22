@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 3 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  javascript:
+    name: JavaScript core
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: packages/ir-core
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - name: Check that the package can be packed
+        run: npm pack --dry-run
+
+  lint:
+    name: Swift formatting
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: &setup-swift SwiftyLab/setup-swift@d60245579ea3836a3f2fa65ebbe1e8891d577c76 # v1.14.2
+        with: &swift-version
+          swift-version: '6.3'
+      - run: swift format lint --recursive --strict Sources Tests Package.swift
+
+  swift:
+    name: Swift (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, target: linux-x64 }
+          - { os: macos-26, target: macos-arm64 }
+          - { os: windows-2025, target: windows-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: *setup-swift
+        with: *swift-version
+      - run: swift build --build-tests
+      - run: swift test --skip-build
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+      - name: Exchange messages with the server
+        run: node Tests/smoke-test.mjs "$(swift build --show-bin-path)/ir-language-server"
+        shell: bash
+
+  equivalence:
+    name: Equivalence of the cores
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: *setup-swift
+        with: *swift-version
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+      - run: swift build -c release --product ir-core-dump
+      # A new seed every time; the output says how to reproduce a failure.
+      - run: node equivalence/run.ts --cases ${{ github.event_name == 'schedule' && 1000000 || 50000 }}
+      - run: node equivalence/mutations.ts
+      - run: node equivalence/recompile.ts

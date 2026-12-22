@@ -1,0 +1,397 @@
+; ModuleID = 'Test'
+source_filename = "Test"
+
+%"$htwh" = type { i64 }
+%"$hpTcTR0U9MovableC101gcTK1" = type { ptr, ptr }
+%"$htTsTR2tTL0tR5" = type <{ %"$hsTR2", %"$hsTR2" }>
+%"$hsTR2" = type <{ i64 }>
+%"$hsTR1" = type <{ i1 }>
+%"$htR5" = type <{}>
+
+@"$htR5" = private constant { %"$htwh" } { %"$htwh" { i64 1 } }, align 8
+@"$htTsTR2tR5" = private constant { %"$htwh", i64 } { %"$htwh" { i64 524296 }, i64 0 }, align 8
+@"$hsTR2" = private constant { %"$htwh", i64 } { %"$htwh" { i64 524296 }, i64 0 }, align 8
+@"$htTsTR2tTL0tR5" = private constant { %"$htwh", i64, i64 } { %"$htwh" { i64 1048584 }, i64 0, i64 8 }, align 8
+
+define i32 @"$hM6TestUrsynthesizedmovabletuplecDpTcTR0U9MovableC121tR50$jJ8J"(ptr %0, ptr %1) {
+  %3 = alloca { {}, [1 x ptr] }, align 8
+  %4 = alloca [16 x i8], align 16
+  %5 = alloca {}, align 8
+  %6 = getelementptr inbounds nuw %"$hpTcTR0U9MovableC101gcTK1", ptr %4, i32 0, i32 0
+  store ptr @"$hxFR0U9MovableC10bF0ctake_valuebTlT0gtR526selfgcTK16fromL2tR56vD21tR5", ptr %6, align 8
+  %7 = getelementptr inbounds nuw %"$hpTcTR0U9MovableC101gcTK1", ptr %4, i32 0, i32 1
+  store ptr @"$hxFR0U9MovableC10bF0ctake_valuebTlT0gtR526selfgcTK16fromL2tR56vD41tR5", ptr %7, align 8
+  %8 = getelementptr inbounds [16 x i8], ptr %4, i32 0
+  %9 = getelementptr inbounds { {}, [1 x ptr] }, ptr %3, i32 0, i32 1, i32 0
+  store ptr %8, ptr %9, align 8
+  %10 = call i32 %0(ptr %8, ptr %1, ptr @"$hlFM6TestUrsynthesizedmovabletuplecDpTcTR0U9MovableC121tR500$lJ8J", ptr %3)
+  ret i32 %10
+}
+
+define void @"$hxFR0U9MovableC10bF0ctake_valuebTlT0gtR526selfgcTK16fromL2tR56vD21tR5"(ptr %0, ptr %1, ptr %2) {
+  %4 = alloca {}, align 8
+  ret void
+}
+
+define void @"$hxFR0U9MovableC10bF0ctake_valuebTlT0gtR526selfgcTK16fromL2tR56vD41tR5"(ptr %0, ptr %1, ptr %2) {
+  %4 = alloca {}, align 8
+  ret void
+}
+
+define private void @"$hlFM6TestUrsynthesizedmovabletuplecDpTcTR0U9MovableC121tR500$lJ8J"(ptr %0) {
+  %2 = getelementptr inbounds { {}, [1 x ptr] }, ptr %0, i32 0, i32 1
+  %3 = load [1 x ptr], ptr %2, align 8
+  %4 = extractvalue [1 x ptr] %3, 0
+  br label %5
+
+5:                                                ; preds = %1
+  ret void
+}
+
+define private void @"$hM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5$jJ8J"() {
+  %1 = alloca { {}, [3 x ptr] }, align 8
+  %2 = alloca %"$htTsTR2tTL0tR5", align 8
+  %3 = alloca %"$htTsTR2tTL0tR5", align 8
+  %4 = alloca {}, align 8
+  %5 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %3, i32 0, i32 0
+  %6 = getelementptr inbounds %"$hsTR2", ptr %5, i32 0, i32 0
+  store i64 1, ptr %6, align 8
+  %7 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %3, i32 0, i32 1
+  %8 = getelementptr inbounds %"$hsTR2", ptr %7, i32 0, i32 0
+  store i64 2, ptr %8, align 8
+  %9 = getelementptr inbounds { {}, [3 x ptr] }, ptr %1, i32 0, i32 1, i32 0
+  store ptr %4, ptr %9, align 8
+  %10 = getelementptr inbounds { {}, [3 x ptr] }, ptr %1, i32 0, i32 1, i32 1
+  store ptr %3, ptr %10, align 8
+  %11 = getelementptr inbounds { {}, [3 x ptr] }, ptr %1, i32 0, i32 1, i32 2
+  store ptr %2, ptr %11, align 8
+  %12 = call i32 @"$hM6TestUrsynthesizedmovabletuplecDpTcTR0U9MovableC121tR50$jJ8J"(ptr @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5c$lJ8J", ptr %1)
+  br label %13
+
+13:                                               ; preds = %0
+  ret void
+}
+
+define private i32 @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5c$lJ8J"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca { ptr, ptr, ptr }, align 8
+  %6 = alloca { {}, [4 x ptr] }, align 8
+  %7 = getelementptr inbounds { {}, [3 x ptr] }, ptr %1, i32 0, i32 1
+  %8 = load [3 x ptr], ptr %7, align 8
+  %9 = extractvalue [3 x ptr] %8, 0
+  %10 = extractvalue [3 x ptr] %8, 1
+  %11 = extractvalue [3 x ptr] %8, 2
+  %12 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %10, i32 0, i32 0
+  %13 = getelementptr inbounds %"$hsTR2", ptr %12, i32 0, i32 0
+  %14 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %10, i32 0, i32 1
+  %15 = getelementptr inbounds %"$hsTR2", ptr %14, i32 0, i32 0
+  br label %16
+
+16:                                               ; preds = %4
+  %17 = getelementptr inbounds { {}, [4 x ptr] }, ptr %6, i32 0, i32 1, i32 0
+  store ptr %9, ptr %17, align 8
+  %18 = getelementptr inbounds { {}, [4 x ptr] }, ptr %6, i32 0, i32 1, i32 1
+  store ptr %10, ptr %18, align 8
+  %19 = getelementptr inbounds { {}, [4 x ptr] }, ptr %6, i32 0, i32 1, i32 2
+  store ptr %11, ptr %19, align 8
+  %20 = getelementptr inbounds { {}, [4 x ptr] }, ptr %6, i32 0, i32 1, i32 3
+  %21 = insertvalue { ptr, ptr, ptr } poison, ptr %0, 0
+  %22 = insertvalue { ptr, ptr, ptr } %21, ptr %2, 1
+  %23 = insertvalue { ptr, ptr, ptr } %22, ptr %3, 2
+  store { ptr, ptr, ptr } %23, ptr %5, align 8
+  store ptr %5, ptr %20, align 8
+  %24 = call i32 @"$hR0UbGeneratedcDpTcTR0U9MovableC111sTR20"(ptr @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5d$lJ8J", ptr %6)
+  br label %25
+
+25:                                               ; preds = %16
+  ret i32 %24
+}
+
+define private i32 @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5d$lJ8J"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca { ptr, ptr, ptr }, align 8
+  %6 = alloca { {}, [5 x ptr] }, align 8
+  %7 = getelementptr inbounds { {}, [4 x ptr] }, ptr %1, i32 0, i32 1
+  %8 = load [4 x ptr], ptr %7, align 8
+  %9 = extractvalue [4 x ptr] %8, 0
+  %10 = extractvalue [4 x ptr] %8, 1
+  %11 = extractvalue [4 x ptr] %8, 2
+  %12 = extractvalue [4 x ptr] %8, 3
+  %13 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %12, i32 0, i32 0
+  %14 = load ptr, ptr %13, align 8
+  %15 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %10, i32 0, i32 0
+  %16 = getelementptr inbounds %"$hsTR2", ptr %15, i32 0, i32 0
+  %17 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %10, i32 0, i32 1
+  %18 = getelementptr inbounds %"$hsTR2", ptr %17, i32 0, i32 0
+  br label %19
+
+19:                                               ; preds = %4
+  %20 = getelementptr inbounds { {}, [5 x ptr] }, ptr %6, i32 0, i32 1, i32 0
+  store ptr %9, ptr %20, align 8
+  %21 = getelementptr inbounds { {}, [5 x ptr] }, ptr %6, i32 0, i32 1, i32 1
+  store ptr %10, ptr %21, align 8
+  %22 = getelementptr inbounds { {}, [5 x ptr] }, ptr %6, i32 0, i32 1, i32 2
+  store ptr %11, ptr %22, align 8
+  %23 = getelementptr inbounds { {}, [5 x ptr] }, ptr %6, i32 0, i32 1, i32 3
+  store ptr %13, ptr %23, align 8
+  %24 = getelementptr inbounds { {}, [5 x ptr] }, ptr %6, i32 0, i32 1, i32 4
+  %25 = insertvalue { ptr, ptr, ptr } poison, ptr %0, 0
+  %26 = insertvalue { ptr, ptr, ptr } %25, ptr %2, 1
+  %27 = insertvalue { ptr, ptr, ptr } %26, ptr %3, 2
+  store { ptr, ptr, ptr } %27, ptr %5, align 8
+  store ptr %5, ptr %24, align 8
+  %28 = call i32 @"$heFR0U9MovablecDuT2guTrKG3TguTrKG3UiT2pTcTK0C101L2pTL61L4pTL61tTL2L42rKbD1051grKbD1051n$PoAaA"(ptr @"$hsTR2", ptr @"$htR5", ptr %14, ptr %0, ptr @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5h$lJ8J", ptr %6)
+  br label %29
+
+29:                                               ; preds = %19
+  ret i32 %28
+}
+
+define private i32 @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5h$lJ8J"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca { ptr, ptr, ptr }, align 8
+  %6 = alloca { {}, [6 x ptr] }, align 8
+  %7 = getelementptr inbounds { {}, [5 x ptr] }, ptr %1, i32 0, i32 1
+  %8 = load [5 x ptr], ptr %7, align 8
+  %9 = extractvalue [5 x ptr] %8, 0
+  %10 = extractvalue [5 x ptr] %8, 1
+  %11 = extractvalue [5 x ptr] %8, 2
+  %12 = extractvalue [5 x ptr] %8, 3
+  %13 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %12, i32 0, i32 0
+  %14 = load ptr, ptr %13, align 8
+  %15 = extractvalue [5 x ptr] %8, 4
+  %16 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %15, i32 0, i32 0
+  %17 = load ptr, ptr %16, align 8
+  %18 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %10, i32 0, i32 0
+  %19 = getelementptr inbounds %"$hsTR2", ptr %18, i32 0, i32 0
+  %20 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %10, i32 0, i32 1
+  %21 = getelementptr inbounds %"$hsTR2", ptr %20, i32 0, i32 0
+  br label %22
+
+22:                                               ; preds = %4
+  %23 = getelementptr inbounds { {}, [6 x ptr] }, ptr %6, i32 0, i32 1, i32 0
+  store ptr %9, ptr %23, align 8
+  %24 = getelementptr inbounds { {}, [6 x ptr] }, ptr %6, i32 0, i32 1, i32 1
+  store ptr %10, ptr %24, align 8
+  %25 = getelementptr inbounds { {}, [6 x ptr] }, ptr %6, i32 0, i32 1, i32 2
+  store ptr %11, ptr %25, align 8
+  %26 = getelementptr inbounds { {}, [6 x ptr] }, ptr %6, i32 0, i32 1, i32 3
+  store ptr %13, ptr %26, align 8
+  %27 = getelementptr inbounds { {}, [6 x ptr] }, ptr %6, i32 0, i32 1, i32 4
+  store ptr %16, ptr %27, align 8
+  %28 = getelementptr inbounds { {}, [6 x ptr] }, ptr %6, i32 0, i32 1, i32 5
+  %29 = insertvalue { ptr, ptr, ptr } poison, ptr %0, 0
+  %30 = insertvalue { ptr, ptr, ptr } %29, ptr %2, 1
+  %31 = insertvalue { ptr, ptr, ptr } %30, ptr %3, 2
+  store { ptr, ptr, ptr } %31, ptr %5, align 8
+  store ptr %5, ptr %28, align 8
+  %32 = call i32 @"$hR0UbGeneratedcDpTcTR0U9MovableC111sTR20"(ptr @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5i$lJ8J", ptr %6)
+  br label %33
+
+33:                                               ; preds = %22
+  ret i32 %32
+}
+
+define private i32 @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5i$lJ8J"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca { ptr, ptr, ptr }, align 8
+  %6 = alloca { {}, [7 x ptr] }, align 8
+  %7 = getelementptr inbounds { {}, [6 x ptr] }, ptr %1, i32 0, i32 1
+  %8 = load [6 x ptr], ptr %7, align 8
+  %9 = extractvalue [6 x ptr] %8, 0
+  %10 = extractvalue [6 x ptr] %8, 1
+  %11 = extractvalue [6 x ptr] %8, 2
+  %12 = extractvalue [6 x ptr] %8, 3
+  %13 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %12, i32 0, i32 0
+  %14 = load ptr, ptr %13, align 8
+  %15 = extractvalue [6 x ptr] %8, 4
+  %16 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %15, i32 0, i32 0
+  %17 = load ptr, ptr %16, align 8
+  %18 = extractvalue [6 x ptr] %8, 5
+  %19 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %18, i32 0, i32 0
+  %20 = load ptr, ptr %19, align 8
+  %21 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %10, i32 0, i32 0
+  %22 = getelementptr inbounds %"$hsTR2", ptr %21, i32 0, i32 0
+  %23 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %10, i32 0, i32 1
+  %24 = getelementptr inbounds %"$hsTR2", ptr %23, i32 0, i32 0
+  br label %25
+
+25:                                               ; preds = %4
+  %26 = getelementptr inbounds { {}, [7 x ptr] }, ptr %6, i32 0, i32 1, i32 0
+  store ptr %9, ptr %26, align 8
+  %27 = getelementptr inbounds { {}, [7 x ptr] }, ptr %6, i32 0, i32 1, i32 1
+  store ptr %10, ptr %27, align 8
+  %28 = getelementptr inbounds { {}, [7 x ptr] }, ptr %6, i32 0, i32 1, i32 2
+  store ptr %11, ptr %28, align 8
+  %29 = getelementptr inbounds { {}, [7 x ptr] }, ptr %6, i32 0, i32 1, i32 3
+  store ptr %13, ptr %29, align 8
+  %30 = getelementptr inbounds { {}, [7 x ptr] }, ptr %6, i32 0, i32 1, i32 4
+  store ptr %16, ptr %30, align 8
+  %31 = getelementptr inbounds { {}, [7 x ptr] }, ptr %6, i32 0, i32 1, i32 5
+  store ptr %19, ptr %31, align 8
+  %32 = getelementptr inbounds { {}, [7 x ptr] }, ptr %6, i32 0, i32 1, i32 6
+  %33 = insertvalue { ptr, ptr, ptr } poison, ptr %0, 0
+  %34 = insertvalue { ptr, ptr, ptr } %33, ptr %2, 1
+  %35 = insertvalue { ptr, ptr, ptr } %34, ptr %3, 2
+  store { ptr, ptr, ptr } %35, ptr %5, align 8
+  store ptr %5, ptr %32, align 8
+  %36 = call i32 @"$heFR0U9MovablecDuT2guTrKG3TguTrKG3UiT2pTcTK0C101L2pTL61L4pTL61tTL2L42rKbD1051grKbD1051n$PoAaA"(ptr @"$hsTR2", ptr @"$htTsTR2tR5", ptr %20, ptr %0, ptr @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5m$lJ8J", ptr %6)
+  br label %37
+
+37:                                               ; preds = %25
+  ret i32 %36
+}
+
+define private i32 @"$hlPM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5m$lJ8J"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca i1, align 1
+  %6 = alloca %"$hsTR1", align 1
+  %7 = alloca %"$hsTR2", align 8
+  %8 = alloca %"$hsTR1", align 1
+  %9 = alloca %"$htR5", align 1
+  %10 = alloca i1, align 1
+  %11 = alloca %"$hsTR1", align 1
+  %12 = alloca %"$hsTR2", align 8
+  %13 = alloca %"$hsTR1", align 1
+  %14 = alloca %"$htR5", align 1
+  %15 = getelementptr inbounds { {}, [7 x ptr] }, ptr %1, i32 0, i32 1
+  %16 = load [7 x ptr], ptr %15, align 8
+  %17 = extractvalue [7 x ptr] %16, 0
+  %18 = extractvalue [7 x ptr] %16, 1
+  %19 = extractvalue [7 x ptr] %16, 2
+  %20 = extractvalue [7 x ptr] %16, 3
+  %21 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %20, i32 0, i32 0
+  %22 = load ptr, ptr %21, align 8
+  %23 = extractvalue [7 x ptr] %16, 4
+  %24 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %23, i32 0, i32 0
+  %25 = load ptr, ptr %24, align 8
+  %26 = extractvalue [7 x ptr] %16, 5
+  %27 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %26, i32 0, i32 0
+  %28 = load ptr, ptr %27, align 8
+  %29 = extractvalue [7 x ptr] %16, 6
+  %30 = getelementptr inbounds nuw { ptr, ptr, ptr }, ptr %29, i32 0, i32 0
+  %31 = load ptr, ptr %30, align 8
+  %32 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %18, i32 0, i32 0
+  %33 = getelementptr inbounds %"$hsTR2", ptr %32, i32 0, i32 0
+  %34 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %18, i32 0, i32 1
+  %35 = getelementptr inbounds %"$hsTR2", ptr %34, i32 0, i32 0
+  br label %36
+
+36:                                               ; preds = %4
+  call void @"$heFM6TestUrsynthesizedmovabletupleF06moveuT1guTrKG3TiT1pTcTR0U9MovableC141L3lT01tR510L3L3$lJ8J"(ptr @"$htTsTR2tTL0tR5", ptr %0, ptr %18, ptr %19)
+  call void %2(ptr %3)
+  %37 = getelementptr inbounds { {}, [7 x ptr] }, ptr %1, i32 0, i32 1, i32 6
+  %38 = load ptr, ptr %37, align 8
+  %39 = load { ptr, ptr, ptr }, ptr %38, align 8
+  %40 = extractvalue { ptr, ptr, ptr } %39, 1
+  %41 = extractvalue { ptr, ptr, ptr } %39, 2
+  call void %40(ptr %41)
+  %42 = getelementptr inbounds { {}, [7 x ptr] }, ptr %1, i32 0, i32 1, i32 5
+  %43 = load ptr, ptr %42, align 8
+  %44 = load { ptr, ptr, ptr }, ptr %43, align 8
+  %45 = extractvalue { ptr, ptr, ptr } %44, 1
+  %46 = extractvalue { ptr, ptr, ptr } %44, 2
+  call void %45(ptr %46)
+  %47 = getelementptr inbounds { {}, [7 x ptr] }, ptr %1, i32 0, i32 1, i32 4
+  %48 = load ptr, ptr %47, align 8
+  %49 = load { ptr, ptr, ptr }, ptr %48, align 8
+  %50 = extractvalue { ptr, ptr, ptr } %49, 1
+  %51 = extractvalue { ptr, ptr, ptr } %49, 2
+  call void %50(ptr %51)
+  %52 = getelementptr inbounds { {}, [7 x ptr] }, ptr %1, i32 0, i32 1, i32 3
+  %53 = load ptr, ptr %52, align 8
+  %54 = load { ptr, ptr, ptr }, ptr %53, align 8
+  %55 = extractvalue { ptr, ptr, ptr } %54, 1
+  %56 = extractvalue { ptr, ptr, ptr } %54, 2
+  call void %55(ptr %56)
+  %57 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %19, i32 0, i32 0
+  %58 = getelementptr inbounds %"$hsTR2", ptr %12, i32 0, i32 0
+  store i64 1, ptr %58, align 8
+  %59 = getelementptr inbounds %"$hsTR1", ptr %13, i32 0, i32 0
+  %60 = getelementptr inbounds %"$hsTR2", ptr %57, i32 0, i32 0
+  %61 = getelementptr inbounds %"$hsTR2", ptr %12, i32 0, i32 0
+  %62 = load i64, ptr %60, align 4
+  %63 = load i64, ptr %61, align 4
+  %64 = icmp eq i64 %62, %63
+  store i1 %64, ptr %59, align 1
+  br label %65
+
+65:                                               ; preds = %36
+  %66 = getelementptr inbounds %"$hsTR1", ptr %11, i32 0, i32 0
+  %67 = getelementptr inbounds %"$hsTR1", ptr %13, i32 0, i32 0
+  store i1 false, ptr %10, align 1
+  %68 = load i1, ptr %67, align 1
+  %69 = load i1, ptr %10, align 1
+  %70 = icmp eq i1 %68, %69
+  store i1 %70, ptr %66, align 1
+  br label %71
+
+71:                                               ; preds = %65
+  %72 = getelementptr inbounds %"$hsTR1", ptr %11, i32 0, i32 0
+  %73 = load i1, ptr %72, align 1
+  br i1 %73, label %74, label %75
+
+74:                                               ; preds = %71
+  call void @llvm.trap()
+  unreachable
+
+75:                                               ; preds = %71
+  br label %76
+
+76:                                               ; preds = %75
+  %77 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %19, i32 0, i32 1
+  %78 = getelementptr inbounds %"$hsTR2", ptr %7, i32 0, i32 0
+  store i64 2, ptr %78, align 8
+  %79 = getelementptr inbounds %"$hsTR1", ptr %8, i32 0, i32 0
+  %80 = getelementptr inbounds %"$hsTR2", ptr %77, i32 0, i32 0
+  %81 = getelementptr inbounds %"$hsTR2", ptr %7, i32 0, i32 0
+  %82 = load i64, ptr %80, align 4
+  %83 = load i64, ptr %81, align 4
+  %84 = icmp eq i64 %82, %83
+  store i1 %84, ptr %79, align 1
+  br label %85
+
+85:                                               ; preds = %76
+  %86 = getelementptr inbounds %"$hsTR1", ptr %6, i32 0, i32 0
+  %87 = getelementptr inbounds %"$hsTR1", ptr %8, i32 0, i32 0
+  store i1 false, ptr %5, align 1
+  %88 = load i1, ptr %87, align 1
+  %89 = load i1, ptr %5, align 1
+  %90 = icmp eq i1 %88, %89
+  store i1 %90, ptr %86, align 1
+  br label %91
+
+91:                                               ; preds = %85
+  %92 = getelementptr inbounds %"$hsTR1", ptr %6, i32 0, i32 0
+  %93 = load i1, ptr %92, align 1
+  br i1 %93, label %94, label %95
+
+94:                                               ; preds = %91
+  call void @llvm.trap()
+  unreachable
+
+95:                                               ; preds = %91
+  br label %96
+
+96:                                               ; preds = %95
+  %97 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %19, i32 0, i32 0
+  %98 = getelementptr inbounds %"$htTsTR2tTL0tR5", ptr %19, i32 0, i32 1
+  ret i32 0
+}
+
+define void @"$heFM6TestUrsynthesizedmovabletupleF06moveuT1guTrKG3TiT1pTcTR0U9MovableC141L3lT01tR510L3L3$lJ8J"(ptr %0, ptr %1, ptr %2, ptr %3) {
+  %5 = alloca %"$htR5", align 1
+  %6 = getelementptr inbounds %"$hpTcTR0U9MovableC101gcTK1", ptr %1, i32 0, i32 0
+  %7 = load ptr, ptr %6, align 8
+  call void %7(ptr %1, ptr %3, ptr %2)
+  ret void
+}
+
+; Function Attrs: cold noreturn nounwind memory(inaccessiblemem: write)
+declare void @llvm.trap() #0
+
+declare i32 @"$heFR0U9MovablecDuT2guTrKG3TguTrKG3UiT2pTcTK0C101L2pTL61L4pTL61tTL2L42rKbD1051grKbD1051n$PoAaA"(ptr, ptr, ptr, ptr, ptr, ptr)
+
+declare i32 @"$hR0UbGeneratedcDpTcTR0U9MovableC111sTR20"(ptr, ptr)
+
+define i32 @main() {
+  call void @"$hM6TestUrsynthesizedmovabletupleF06mainlT01tR50tR5$jJ8J"()
+  ret i32 0
+}
+
+attributes #0 = { cold noreturn nounwind memory(inaccessiblemem: write) }

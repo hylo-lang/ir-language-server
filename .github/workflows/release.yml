@@ -1,0 +1,108 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: JavaScript core
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: packages/ir-core
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+      - name: Check that the tag is the version of the package
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - run: npm ci
+      - run: npm test
+      - run: npm pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: packages/ir-core/*.tgz
+          if-no-files-found: error
+          retention-days: 2
+
+  server:
+    name: Language server (${{ matrix.target }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, target: linux-x64 }
+          - { os: ubuntu-24.04-arm, target: linux-arm64 }
+          - { os: macos-26, target: macos-arm64 }
+          - { os: macos-26-intel, target: macos-x64 }
+          - { os: windows-2025, target: windows-x64 }
+          - { os: windows-11-arm, target: windows-arm64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: SwiftyLab/setup-swift@d60245579ea3836a3f2fa65ebbe1e8891d577c76 # v1.14.2
+        with:
+          swift-version: '6.3'
+      - run: swift build -c release --product ir-language-server --static-swift-stdlib
+      - uses: hylo-lang/swift-portable-tool-bundler@v1.0.0
+        with:
+          products: ir-language-server
+          output-directory: ${{ runner.temp }}/bundle
+      - name: Archive
+        run: tar --zstd -cf "ir-language-server-${{ matrix.target }}.tar.zst" -C "${{ runner.temp }}/bundle" .
+        shell: pwsh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: server-${{ matrix.target }}
+          path: ir-language-server-${{ matrix.target }}.tar.zst
+          if-no-files-found: error
+          retention-days: 2
+
+  verify:
+    name: Verify without Swift (${{ matrix.target }})
+    needs: server
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-24.04, target: linux-x64 }
+          - { os: ubuntu-24.04-arm, target: linux-arm64 }
+          - { os: macos-26, target: macos-arm64 }
+          - { os: macos-26-intel, target: macos-x64 }
+          - { os: windows-2025, target: windows-x64 }
+          - { os: windows-11-arm, target: windows-arm64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: server-${{ matrix.target }}
+      - run: |
+          mkdir extracted
+          tar --zstd -xf "ir-language-server-${{ matrix.target }}.tar.zst" -C extracted
+          node Tests/smoke-test.mjs extracted/ir-language-server
+        shell: pwsh
+
+  publish:
+    name: Publish
+    needs: [package, verify]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: assets
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes assets/*
+        env:
+          GH_TOKEN: ${{ github.token }}

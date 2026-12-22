@@ -1,0 +1,243 @@
+; ModuleID = 'a.cpp'
+source_filename = "a.cpp"
+target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+target triple = "x86_64-unknown-linux-gnu"
+
+%struct.S = type <{ ptr, i32, [4 x i8] }>
+
+$__clang_call_terminate = comdat any
+
+@_ZTIi = external constant ptr
+@_ZZ2cgPiE3tab = internal unnamed_addr constant [3 x ptr] [ptr blockaddress(@_Z2cgPi, %return), ptr blockaddress(@_Z2cgPi, %b), ptr blockaddress(@_Z2cgPi, %c)], align 16
+@_ZTV1S = dso_local unnamed_addr constant { [3 x ptr] } { [3 x ptr] [ptr null, ptr @_ZTI1S, ptr @_ZN1S1fEi] }, align 8
+@_ZTI1S = dso_local constant { ptr, ptr } { ptr getelementptr inbounds (ptr, ptr @_ZTVN10__cxxabiv117__class_type_infoE, i64 2), ptr @_ZTS1S }, align 8
+@_ZTVN10__cxxabiv117__class_type_infoE = external global [0 x ptr]
+@_ZTS1S = dso_local constant [3 x i8] c"1S\00", align 1
+
+; Function Attrs: mustprogress uwtable
+define dso_local noundef i32 @_Z1ti(i32 noundef %n) local_unnamed_addr #0 personality ptr @__gxx_personality_v0 {
+entry:
+  %s = alloca %struct.S, align 8
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %s) #9
+  store ptr getelementptr inbounds nuw inrange(-16, 8) (i8, ptr @_ZTV1S, i64 16), ptr %s, align 8, !tbaa !5
+  invoke void @_Z1hR1S(ptr noundef nonnull align 8 dereferenceable(12) %s)
+          to label %invoke.cont unwind label %lpad
+
+invoke.cont:                                      ; preds = %entry
+  switch i32 %n, label %for.cond.preheader [
+    i32 1, label %sw.bb2.invoke
+    i32 2, label %sw.bb2
+  ]
+
+for.cond.preheader:                               ; preds = %invoke.cont
+  %cmp27 = icmp sgt i32 %n, 0
+  br i1 %cmp27, label %for.body, label %cleanup14
+
+lpad:                                             ; preds = %sw.bb2.invoke, %entry
+  %0 = landingpad { ptr, i32 }
+          catch ptr @_ZTIi
+          catch ptr null
+  %1 = extractvalue { ptr, i32 } %0, 0
+  %2 = extractvalue { ptr, i32 } %0, 1
+  %3 = call i32 @llvm.eh.typeid.for.p0(ptr nonnull @_ZTIi) #9
+  %matches = icmp eq i32 %2, %3
+  %4 = call ptr @__cxa_begin_catch(ptr %1) #9
+  br i1 %matches, label %catch7, label %catch
+
+catch7:                                           ; preds = %lpad
+  %5 = load i32, ptr %4, align 4, !tbaa !8
+  call void @__cxa_end_catch() #9
+  br label %cleanup14
+
+catch:                                            ; preds = %lpad
+  invoke void @__cxa_rethrow() #10
+          to label %unreachable unwind label %lpad5
+
+sw.bb2:                                           ; preds = %invoke.cont
+  br label %sw.bb2.invoke
+
+sw.bb2.invoke:                                    ; preds = %invoke.cont, %sw.bb2
+  %6 = phi i32 [ 3, %sw.bb2 ], [ %n, %invoke.cont ]
+  %7 = invoke noundef i32 @_Z1gi(i32 noundef %6)
+          to label %cleanup14 unwind label %lpad
+
+lpad5:                                            ; preds = %catch
+  %8 = landingpad { ptr, i32 }
+          cleanup
+  invoke void @__cxa_end_catch()
+          to label %ehcleanup unwind label %terminate.lpad
+
+for.body:                                         ; preds = %for.cond.preheader, %invoke.cont10
+  %i.029 = phi i32 [ %inc, %invoke.cont10 ], [ 0, %for.cond.preheader ]
+  %r.028 = phi i32 [ %add, %invoke.cont10 ], [ 0, %for.cond.preheader ]
+  %call11 = invoke noundef i32 @_Z1gi(i32 noundef %i.029)
+          to label %invoke.cont10 unwind label %lpad9
+
+invoke.cont10:                                    ; preds = %for.body
+  %add = add nsw i32 %call11, %r.028
+  %cmp12 = icmp sgt i32 %add, 4
+  %inc = add nuw nsw i32 %i.029, 1
+  %exitcond.not = icmp eq i32 %inc, %n
+  %or.cond = select i1 %cmp12, i1 true, i1 %exitcond.not
+  br i1 %or.cond, label %cleanup14, label %for.body, !llvm.loop !11
+
+lpad9:                                            ; preds = %for.body
+  %9 = landingpad { ptr, i32 }
+          cleanup
+  br label %ehcleanup
+
+cleanup14:                                        ; preds = %invoke.cont10, %sw.bb2.invoke, %for.cond.preheader, %catch7
+  %retval.0 = phi i32 [ %5, %catch7 ], [ 0, %for.cond.preheader ], [ %7, %sw.bb2.invoke ], [ %add, %invoke.cont10 ]
+  call void @_ZN1SD1Ev(ptr noundef nonnull align 8 dereferenceable(12) %s) #9
+  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %s) #9
+  ret i32 %retval.0
+
+ehcleanup:                                        ; preds = %lpad5, %lpad9
+  %.pn = phi { ptr, i32 } [ %9, %lpad9 ], [ %8, %lpad5 ]
+  call void @_ZN1SD1Ev(ptr noundef nonnull align 8 dereferenceable(12) %s) #9
+  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %s) #9
+  resume { ptr, i32 } %.pn
+
+terminate.lpad:                                   ; preds = %lpad5
+  %10 = landingpad { ptr, i32 }
+          catch ptr null
+  %11 = extractvalue { ptr, i32 } %10, 0
+  call void @__clang_call_terminate(ptr %11) #11
+  unreachable
+
+unreachable:                                      ; preds = %catch
+  unreachable
+}
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.lifetime.start.p0(i64 immarg, ptr captures(none)) #1
+
+declare void @_Z1hR1S(ptr noundef nonnull align 8 dereferenceable(12)) local_unnamed_addr #2
+
+declare i32 @__gxx_personality_v0(...)
+
+declare noundef i32 @_Z1gi(i32 noundef) local_unnamed_addr #2
+
+; Function Attrs: nofree nosync nounwind memory(none)
+declare i32 @llvm.eh.typeid.for.p0(ptr) #3
+
+declare ptr @__cxa_begin_catch(ptr) local_unnamed_addr
+
+declare void @__cxa_rethrow() local_unnamed_addr
+
+declare void @__cxa_end_catch() local_unnamed_addr
+
+; Function Attrs: noinline noreturn nounwind uwtable
+define linkonce_odr hidden void @__clang_call_terminate(ptr noundef %0) local_unnamed_addr #4 comdat {
+  %2 = tail call ptr @__cxa_begin_catch(ptr %0) #9
+  tail call void @_ZSt9terminatev() #11
+  unreachable
+}
+
+; Function Attrs: cold nofree noreturn
+declare void @_ZSt9terminatev() local_unnamed_addr #5
+
+; Function Attrs: mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.lifetime.end.p0(i64 immarg, ptr captures(none)) #1
+
+; Function Attrs: nounwind
+declare void @_ZN1SD1Ev(ptr noundef nonnull align 8 dereferenceable(12)) unnamed_addr #6
+
+; Function Attrs: mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable
+define dso_local noundef i32 @_Z2cgPi(ptr noundef readonly captures(none) %p) local_unnamed_addr #7 {
+entry:
+  br label %indirectgoto
+
+b:                                                ; preds = %indirectgoto
+  %arrayidx1 = getelementptr inbounds nuw i8, ptr %p.addr.0, i64 4
+  %0 = load i32, ptr %arrayidx1, align 4, !tbaa !8
+  br label %return
+
+c:                                                ; preds = %indirectgoto
+  %incdec.ptr = getelementptr inbounds nuw i8, ptr %p.addr.0, i64 4
+  br label %indirectgoto
+
+return:                                           ; preds = %indirectgoto, %b
+  %retval.0 = phi i32 [ %0, %b ], [ 1, %indirectgoto ]
+  ret i32 %retval.0
+
+indirectgoto:                                     ; preds = %c, %entry
+  %p.addr.0 = phi ptr [ %p, %entry ], [ %incdec.ptr, %c ]
+  %idxprom.pn.in = load i32, ptr %p.addr.0, align 4, !tbaa !8
+  %idxprom.pn = sext i32 %idxprom.pn.in to i64
+  %indirect.goto.dest.in = getelementptr inbounds [3 x ptr], ptr @_ZZ2cgPiE3tab, i64 0, i64 %idxprom.pn
+  %indirect.goto.dest = load ptr, ptr %indirect.goto.dest.in, align 8, !tbaa !13
+  indirectbr ptr %indirect.goto.dest, [label %return, label %b, label %c]
+}
+
+; Function Attrs: mustprogress nounwind uwtable
+define dso_local noundef i32 @_Z2asi(i32 noundef %x) local_unnamed_addr #8 {
+entry:
+  %0 = tail call i32 asm "mov $1, $0", "=r,r,~{dirflag},~{fpsr},~{flags}"(i32 %x) #12, !srcloc !15
+  callbr void asm sideeffect "", "r,!i,~{dirflag},~{fpsr},~{flags}"(i32 %x) #9
+          to label %cleanup [label %out], !srcloc !16
+
+out:                                              ; preds = %entry
+  br label %cleanup
+
+cleanup:                                          ; preds = %entry, %out
+  %retval.0 = phi i32 [ 0, %out ], [ %0, %entry ]
+  ret i32 %retval.0
+}
+
+; Function Attrs: mustprogress uwtable
+define dso_local noundef i32 @_ZN1S1fEi(ptr noundef nonnull readonly align 8 captures(none) dereferenceable(12) %this, i32 noundef %x) unnamed_addr #0 align 2 {
+entry:
+  %tobool.not = icmp eq i32 %x, 0
+  br i1 %tobool.not, label %cond.false, label %cond.true
+
+cond.true:                                        ; preds = %entry
+  %a = getelementptr inbounds nuw i8, ptr %this, i64 8
+  %0 = load i32, ptr %a, align 8, !tbaa !17
+  br label %cond.end
+
+cond.false:                                       ; preds = %entry
+  %call = tail call noundef i32 @_Z1gi(i32 noundef 0)
+  br label %cond.end
+
+cond.end:                                         ; preds = %cond.false, %cond.true
+  %cond = phi i32 [ %0, %cond.true ], [ %call, %cond.false ]
+  ret i32 %cond
+}
+
+attributes #0 = { mustprogress uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #1 = { mustprogress nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
+attributes #2 = { "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { nofree nosync nounwind memory(none) }
+attributes #4 = { noinline noreturn nounwind uwtable "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #5 = { cold nofree noreturn }
+attributes #6 = { nounwind "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #7 = { mustprogress nofree norecurse nosync nounwind willreturn memory(argmem: read) uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #8 = { mustprogress nounwind uwtable "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #9 = { nounwind }
+attributes #10 = { noreturn }
+attributes #11 = { noreturn nounwind }
+attributes #12 = { nounwind memory(none) }
+
+!llvm.module.flags = !{!0, !1, !2, !3}
+!llvm.ident = !{!4}
+
+!0 = !{i32 1, !"wchar_size", i32 4}
+!1 = !{i32 8, !"PIC Level", i32 2}
+!2 = !{i32 7, !"PIE Level", i32 2}
+!3 = !{i32 7, !"uwtable", i32 2}
+!4 = !{!"clang version 21.0.0 (https://github.com/swiftlang/llvm-project.git 903b9faaae5c43ecc9b7e33f8db9c94c7429374a)"}
+!5 = !{!6, !6, i64 0}
+!6 = !{!"vtable pointer", !7, i64 0}
+!7 = !{!"Simple C++ TBAA"}
+!8 = !{!9, !9, i64 0}
+!9 = !{!"int", !10, i64 0}
+!10 = !{!"omnipotent char", !7, i64 0}
+!11 = distinct !{!11, !12}
+!12 = !{!"llvm.loop.mustprogress"}
+!13 = !{!14, !14, i64 0}
+!14 = !{!"any pointer", !10, i64 0}
+!15 = !{i64 432}
+!16 = !{i64 471}
+!17 = !{!18, !9, i64 8}
+!18 = !{!"_ZTS1S", !9, i64 8}

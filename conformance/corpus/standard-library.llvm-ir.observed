@@ -1,0 +1,81 @@
+; ModuleID = 'Test'
+source_filename = "Test"
+
+%"$htwh" = type { i64, i32, i16, i16 }
+%"$hsTR1" = type <{ i1 }>
+%"$hsTR0UbGeneratedS8UInt32" = type <{ i32 }>
+%"$htR5" = type <{}>
+%"$hsTR2" = type <{ i64 }>
+
+@"$hsTR2" = private constant %"$htwh" { i64 7644, i32 8, i16 8, i16 0 }, align 8
+
+define private void @"$hM6TestUistandardlibraryF0ftest_pointerslT01tR50tR5$gJ"() {
+  %1 = alloca i1, align 1
+  %2 = alloca %"$hsTR1", align 1
+  %3 = alloca %"$hsTR0UbGeneratedS8UInt32", align 4
+  %4 = alloca %"$hsTR0UbGeneratedS8UInt32", align 4
+  %5 = alloca %"$hsTR1", align 1
+  %6 = alloca %"$htR5", align 1
+  %7 = alloca %"$hsTR2", align 8
+  %8 = alloca {}, align 8
+  %9 = alloca ptr, align 8
+  store ptr @"$hsTR2", ptr %9, align 8
+  %10 = getelementptr inbounds %"$hsTR2", ptr %7, i32 0, i32 0
+  store i64 3, ptr %10, align 8
+  %11 = load ptr, ptr %9, align 8
+  %12 = call %"$hsTR0UbGeneratedS8UInt32" @"$heFR0UeMemoryLayoutS10sF06sizelT01tR50sTR0UbGeneratedS8UInt32"(ptr %11)
+  store %"$hsTR0UbGeneratedS8UInt32" %12, ptr %4, align 8
+  %13 = getelementptr inbounds %"$hsTR0UbGeneratedS8UInt32", ptr %3, i32 0, i32 0
+  store i32 8, ptr %13, align 4
+  %14 = getelementptr inbounds %"$hsTR1", ptr %5, i32 0, i32 0
+  %15 = getelementptr inbounds %"$hsTR0UbGeneratedS8UInt32", ptr %4, i32 0, i32 0
+  %16 = getelementptr inbounds %"$hsTR0UbGeneratedS8UInt32", ptr %3, i32 0, i32 0
+  %17 = load i32, ptr %15, align 4
+  %18 = load i32, ptr %16, align 4
+  %19 = icmp eq i32 %17, %18
+  store i1 %19, ptr %14, align 1
+  br label %20
+
+20:                                               ; preds = %0
+  %21 = getelementptr inbounds %"$hsTR1", ptr %2, i32 0, i32 0
+  %22 = getelementptr inbounds %"$hsTR1", ptr %5, i32 0, i32 0
+  store i1 false, ptr %1, align 1
+  %23 = load i1, ptr %22, align 1
+  %24 = load i1, ptr %1, align 1
+  %25 = icmp eq i1 %23, %24
+  store i1 %25, ptr %21, align 1
+  br label %26
+
+26:                                               ; preds = %20
+  %27 = getelementptr inbounds %"$hsTR1", ptr %2, i32 0, i32 0
+  %28 = load i1, ptr %27, align 1
+  br i1 %28, label %29, label %30
+
+29:                                               ; preds = %26
+  call void @llvm.trap()
+  unreachable
+
+30:                                               ; preds = %26
+  br label %31
+
+31:                                               ; preds = %30
+  ret void
+}
+
+declare %"$hsTR0UbGeneratedS8UInt32" @"$heFR0UeMemoryLayoutS10sF06sizelT01tR50sTR0UbGeneratedS8UInt32"(ptr)
+
+; Function Attrs: cold noreturn nounwind memory(inaccessiblemem: write)
+declare void @llvm.trap() #0
+
+define private void @"$hM6TestUistandardlibraryF06mainlT01tR50tR5$gJ"() {
+  %1 = alloca {}, align 8
+  call void @"$hM6TestUistandardlibraryF0ftest_pointerslT01tR50tR5$gJ"()
+  ret void
+}
+
+define i32 @main() {
+  call void @"$hM6TestUistandardlibraryF06mainlT01tR50tR5$gJ"()
+  ret i32 0
+}
+
+attributes #0 = { cold noreturn nounwind memory(inaccessiblemem: write) }

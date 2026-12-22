@@ -1,0 +1,376 @@
+fun Pair.init(_:_:)<T, U>(let %p0: Movable<T>, let %p1: Movable<U>, set %p2: Pair<T, U>, sink %p3: T, sink %p4: U, set %p5: Void) {
+%b0:
+  %r0 = alloca T, #preferred
+  %r1 = move %p3 to %r0
+  %r2 = property "lhs" of %p2 as T
+  %r3 = move %r0 to %r2
+  %r4 = alloca U, #preferred
+  %r5 = move %p4 to %r4
+  %r6 = property "rhs" of %p2 as U
+  %r7 = move %r4 to %r6
+  %r8 = access [set] %p5
+  %r9 = assume_state %r8 initialized
+  %r10 = end %r8
+  %r11 = return
+}
+
+fun Pair.deinit<T, U>(let %p0: Deinitializable<T>, let %p1: Deinitializable<U>, sink %p2: Pair<T, U>, set %p3: Void) {
+%b0:
+  %r0 = alloca Void, #preferred
+  %r1 = property "lhs" of %p2 as T
+  %r2 = implementation "deinit" in %p0 as [Void](let Deinitializable<Self>, self: sink Self) sink -> Void
+  %r3 = access [let] %p0
+  %r4 = access [sink] %r1
+  %r5 = access [set] %r0
+  %r6 = apply %r2(%r3, %r4) => %r5
+  %r7 = access [sink] %r0
+  %r8 = assume_state %r7 uninitialized
+  %r9 = end %r7
+  %r10 = alloca Void, #preferred
+  %r11 = property "rhs" of %p2 as U
+  %r12 = implementation "deinit" in %p1 as [Void](let Deinitializable<Self>, self: sink Self) sink -> Void
+  %r13 = access [let] %p1
+  %r14 = access [sink] %r11
+  %r15 = access [set] %r10
+  %r16 = apply %r12(%r13, %r14) => %r15
+  %r17 = access [sink] %r10
+  %r18 = assume_state %r17 uninitialized
+  %r19 = end %r17
+  %r20 = access [set] %p3
+  %r21 = assume_state %r20 initialized
+  %r22 = end %r20
+  %r23 = return
+}
+
+fun Small.$<ConformanceDeclaration at existentialization-3:29.17>() let <: Movable<Small> {
+%b0:
+  %r0 = witness_table {$implementation[Movable.take_value.take_value@set for Self: Small], $implementation[Movable.take_value.take_value@inout for Self: Small]} as Movable<Small>
+  %r1 = access [let] %r0
+  %r2 = yield %r1
+  %r3 = end %r1
+  %r4 = return
+}
+
+fun $implementation[Movable.take_value.take_value@set for Self: Small](let %p0: Movable<Self>, set %p1: Self, sink %p2: Self, set %p3: Void) {
+%b0:
+  %r0 = place_cast %p1 as set Small
+  %r1 = place_cast %p2 as sink Small
+  %r2 = access [set] %r0
+  %r3 = access [sink] %r1
+  %r4 = access [set] %p3
+  %r5 = apply Small.take_value.take_value@set(%r2, %r3) => %r4
+  %r6 = return
+}
+
+fun Small.take_value.take_value@set(set %p0: Small, sink %p1: Small, set %p2: Void) {
+%b0:
+  %r0 = alloca Int16, #preferred
+  %r1 = property "value" of %p1 as Int16
+  %r2 = move %r1 to %r0
+  %r3 = property "value" of %p0 as Int16
+  %r4 = move %r0 to %r3
+  %r5 = access [set] %p2
+  %r6 = assume_state %r5 initialized
+  %r7 = end %r5
+  %r8 = return
+}
+
+fun $implementation[Movable.take_value.take_value@inout for Self: Small](let %p0: Movable<Self>, inout %p1: Self, sink %p2: Self, set %p3: Void) {
+%b0:
+  %r0 = place_cast %p1 as inout Small
+  %r1 = place_cast %p2 as sink Small
+  %r2 = access [inout] %r0
+  %r3 = access [sink] %r1
+  %r4 = access [set] %p3
+  %r5 = apply Small.take_value.take_value@inout(%r2, %r3) => %r4
+  %r6 = return
+}
+
+fun Small.take_value.take_value@inout(inout %p0: Small, sink %p1: Small, set %p2: Void) {
+%b0:
+  %r0 = alloca Int16, #preferred
+  %r1 = property "value" of %p1 as Int16
+  %r2 = move %r1 to %r0
+  %r3 = property "value" of %p0 as Int16
+  %r4 = move %r0 to %r3
+  %r5 = access [set] %p2
+  %r6 = assume_state %r5 initialized
+  %r7 = end %r5
+  %r8 = return
+}
+
+fun Small.$<ConformanceDeclaration at existentialization-3:29.27>() let <: Deinitializable<Small> {
+%b0:
+  %r0 = witness_table {$synthesized[Deinitializable.deinit for Self: Small]} as Deinitializable<Small>
+  %r1 = access [let] %r0
+  %r2 = yield %r1
+  %r3 = end %r1
+  %r4 = return
+}
+
+fun $synthesized[Deinitializable.deinit for Self: Small](let %p0: Deinitializable<Self>, sink %p1: Self, set %p2: Void) {
+%b0:
+  %r0 = access [sink] %p1
+  %r1 = assume_state %r0 uninitialized
+  %r2 = end %r0
+  %r3 = access [set] %p2
+  %r4 = assume_state %r3 initialized
+  %r5 = end %r3
+  %r6 = return
+}
+
+fun Small.init(value:)(set %p0: Small, sink %p1: Int16, set %p2: Void)
+
+fun Large.$<ConformanceDeclaration at existentialization-3:42.17>() let <: Movable<Large> {
+%b0:
+  %r0 = witness_table {$implementation[Movable.take_value.take_value@set for Self: Large], $implementation[Movable.take_value.take_value@inout for Self: Large]} as Movable<Large>
+  %r1 = access [let] %r0
+  %r2 = yield %r1
+  %r3 = end %r1
+  %r4 = return
+}
+
+fun $implementation[Movable.take_value.take_value@set for Self: Large](let %p0: Movable<Self>, set %p1: Self, sink %p2: Self, set %p3: Void) {
+%b0:
+  %r0 = place_cast %p1 as set Large
+  %r1 = place_cast %p2 as sink Large
+  %r2 = access [set] %r0
+  %r3 = access [sink] %r1
+  %r4 = access [set] %p3
+  %r5 = apply Large.take_value.take_value@set(%r2, %r3) => %r4
+  %r6 = return
+}
+
+fun Large.take_value.take_value@set(set %p0: Large, sink %p1: Large, set %p2: Void) {
+%b0:
+  %r0 = alloca Int64, #preferred
+  %r1 = property "value" of %p1 as Int64
+  %r2 = move %r1 to %r0
+  %r3 = property "value" of %p0 as Int64
+  %r4 = move %r0 to %r3
+  %r5 = access [set] %p2
+  %r6 = assume_state %r5 initialized
+  %r7 = end %r5
+  %r8 = return
+}
+
+fun $implementation[Movable.take_value.take_value@inout for Self: Large](let %p0: Movable<Self>, inout %p1: Self, sink %p2: Self, set %p3: Void) {
+%b0:
+  %r0 = place_cast %p1 as inout Large
+  %r1 = place_cast %p2 as sink Large
+  %r2 = access [inout] %r0
+  %r3 = access [sink] %r1
+  %r4 = access [set] %p3
+  %r5 = apply Large.take_value.take_value@inout(%r2, %r3) => %r4
+  %r6 = return
+}
+
+fun Large.take_value.take_value@inout(inout %p0: Large, sink %p1: Large, set %p2: Void) {
+%b0:
+  %r0 = alloca Int64, #preferred
+  %r1 = property "value" of %p1 as Int64
+  %r2 = move %r1 to %r0
+  %r3 = property "value" of %p0 as Int64
+  %r4 = move %r0 to %r3
+  %r5 = access [set] %p2
+  %r6 = assume_state %r5 initialized
+  %r7 = end %r5
+  %r8 = return
+}
+
+fun Large.$<ConformanceDeclaration at existentialization-3:42.27>() let <: Deinitializable<Large> {
+%b0:
+  %r0 = witness_table {$synthesized[Deinitializable.deinit for Self: Large]} as Deinitializable<Large>
+  %r1 = access [let] %r0
+  %r2 = yield %r1
+  %r3 = end %r1
+  %r4 = return
+}
+
+fun $synthesized[Deinitializable.deinit for Self: Large](let %p0: Deinitializable<Self>, sink %p1: Self, set %p2: Void) {
+%b0:
+  %r0 = access [sink] %p1
+  %r1 = assume_state %r0 uninitialized
+  %r2 = end %r0
+  %r3 = access [set] %p2
+  %r4 = assume_state %r3 initialized
+  %r5 = end %r3
+  %r6 = return
+}
+
+fun Large.init(value:)(set %p0: Large, sink %p1: Int64, set %p2: Void)
+
+fun tuple(_:_:)<T, U>(let %p0: Movable<T>, let %p1: Movable<U>, sink %p2: T, sink %p3: U, set %p4: {T, U}) {
+%b0:
+  %r0 = subfield %p4 at 0 as T
+  %r1 = move %p2 to %r0
+  %r2 = subfield %p4 at 1 as U
+  %r3 = move %p3 to %r2
+  %r4 = return
+}
+
+fun main(set %p0: Void) {
+%b0:
+  %r0 = alloca Pair<Small, Large>, #preferred
+  %r1 = alloca Void, #preferred
+  %r2 = project Small.$<ConformanceDeclaration at existentialization-3:29.17>[]
+  %r3 = project Large.$<ConformanceDeclaration at existentialization-3:42.17>[]
+  %r4 = type_apply Pair.init(_:_:)<Small, Large>
+  %r5 = alloca Small, #preferred
+  %r6 = subfield %r5 at 0 as Int16
+  %r7 = subfield %r6 at 0 as i16
+  %r8 = access [set] %r7
+  %r9 = store i16 16383 to %r8
+  %r10 = end %r8
+  %r11 = alloca Large, #preferred
+  %r12 = subfield %r11 at 0 as Int64
+  %r13 = subfield %r12 at 0 as i64
+  %r14 = access [set] %r13
+  %r15 = store i64 65535 to %r14
+  %r16 = end %r14
+  %r17 = access [let] %r2
+  %r18 = access [let] %r3
+  %r19 = access [set] %r0
+  %r20 = access [sink] %r5
+  %r21 = access [sink] %r11
+  %r22 = access [set] %r1
+  %r23 = apply %r4(%r17, %r18, %r19, %r20, %r21) => %r22
+  %r24 = alloca Void, #preferred
+  %r25 = alloca Bool, #preferred
+  %r26 = alloca Int, #preferred
+  %r27 = property "lhs" of %r0 as Small
+  %r28 = property "value" of %r27 as Int16
+  %r29 = access [let] %r28
+  %r30 = access [set] %r26
+  %r31 = apply Int16.leading_zero_bit_count(%r29) => %r30
+  %r32 = alloca Int, #preferred
+  %r33 = subfield %r32 at 0 as word
+  %r34 = access [set] %r33
+  %r35 = store word 2 to %r34
+  %r36 = end %r34
+  %r37 = access [let] %r26
+  %r38 = access [let] %r32
+  %r39 = access [set] %r25
+  %r40 = apply Int.infix==(%r37, %r38) => %r39
+  %r41 = access [let] %r25
+  %r42 = access [set] %r24
+  %r43 = apply precondition(_:)(%r41) => %r42
+  %r44 = access [sink] %r24
+  %r45 = assume_state %r44 uninitialized
+  %r46 = end %r44
+  %r47 = alloca Void, #preferred
+  %r48 = alloca Bool, #preferred
+  %r49 = alloca Int, #preferred
+  %r50 = property "rhs" of %r0 as Large
+  %r51 = property "value" of %r50 as Int64
+  %r52 = access [let] %r51
+  %r53 = access [set] %r49
+  %r54 = apply Int64.leading_zero_bit_count(%r52) => %r53
+  %r55 = alloca Int, #preferred
+  %r56 = subfield %r55 at 0 as word
+  %r57 = access [set] %r56
+  %r58 = store word 48 to %r57
+  %r59 = end %r57
+  %r60 = access [let] %r49
+  %r61 = access [let] %r55
+  %r62 = access [set] %r48
+  %r63 = apply Int.infix==(%r60, %r61) => %r62
+  %r64 = access [let] %r48
+  %r65 = access [set] %r47
+  %r66 = apply precondition(_:)(%r64) => %r65
+  %r67 = access [sink] %r47
+  %r68 = assume_state %r67 uninitialized
+  %r69 = end %r67
+  %r70 = alloca Void, #preferred
+  %r71 = project Small.$<ConformanceDeclaration at existentialization-3:29.27>[]
+  %r72 = project Large.$<ConformanceDeclaration at existentialization-3:42.27>[]
+  %r73 = type_apply Pair.deinit<Small, Large>
+  %r74 = access [let] %r71
+  %r75 = access [let] %r72
+  %r76 = access [sink] %r0
+  %r77 = access [set] %r70
+  %r78 = apply %r73(%r74, %r75, %r76) => %r77
+  %r79 = access [sink] %r70
+  %r80 = assume_state %r79 uninitialized
+  %r81 = end %r79
+  %r82 = alloca {Small, Large}, #preferred
+  %r83 = project Small.$<ConformanceDeclaration at existentialization-3:29.17>[]
+  %r84 = project Large.$<ConformanceDeclaration at existentialization-3:42.17>[]
+  %r85 = type_apply tuple(_:_:)<Small, Large>
+  %r86 = alloca Small, #preferred
+  %r87 = subfield %r86 at 0 as Int16
+  %r88 = subfield %r87 at 0 as i16
+  %r89 = access [set] %r88
+  %r90 = store i16 16383 to %r89
+  %r91 = end %r89
+  %r92 = alloca Large, #preferred
+  %r93 = subfield %r92 at 0 as Int64
+  %r94 = subfield %r93 at 0 as i64
+  %r95 = access [set] %r94
+  %r96 = store i64 65535 to %r95
+  %r97 = end %r95
+  %r98 = access [let] %r83
+  %r99 = access [let] %r84
+  %r100 = access [sink] %r86
+  %r101 = access [sink] %r92
+  %r102 = access [set] %r82
+  %r103 = apply %r85(%r98, %r99, %r100, %r101) => %r102
+  %r104 = alloca Void, #preferred
+  %r105 = alloca Bool, #preferred
+  %r106 = alloca Int, #preferred
+  %r107 = subfield %r82 at 0 as Small
+  %r108 = property "value" of %r107 as Int16
+  %r109 = access [let] %r108
+  %r110 = access [set] %r106
+  %r111 = apply Int16.leading_zero_bit_count(%r109) => %r110
+  %r112 = alloca Int, #preferred
+  %r113 = subfield %r112 at 0 as word
+  %r114 = access [set] %r113
+  %r115 = store word 2 to %r114
+  %r116 = end %r114
+  %r117 = access [let] %r106
+  %r118 = access [let] %r112
+  %r119 = access [set] %r105
+  %r120 = apply Int.infix==(%r117, %r118) => %r119
+  %r121 = access [let] %r105
+  %r122 = access [set] %r104
+  %r123 = apply precondition(_:)(%r121) => %r122
+  %r124 = access [sink] %r104
+  %r125 = assume_state %r124 uninitialized
+  %r126 = end %r124
+  %r127 = alloca Void, #preferred
+  %r128 = alloca Bool, #preferred
+  %r129 = alloca Int, #preferred
+  %r130 = subfield %r82 at 1 as Large
+  %r131 = property "value" of %r130 as Int64
+  %r132 = access [let] %r131
+  %r133 = access [set] %r129
+  %r134 = apply Int64.leading_zero_bit_count(%r132) => %r133
+  %r135 = alloca Int, #preferred
+  %r136 = subfield %r135 at 0 as word
+  %r137 = access [set] %r136
+  %r138 = store word 48 to %r137
+  %r139 = end %r137
+  %r140 = access [let] %r129
+  %r141 = access [let] %r135
+  %r142 = access [set] %r128
+  %r143 = apply Int.infix==(%r140, %r141) => %r142
+  %r144 = access [let] %r128
+  %r145 = access [set] %r127
+  %r146 = apply precondition(_:)(%r144) => %r145
+  %r147 = access [sink] %r127
+  %r148 = assume_state %r147 uninitialized
+  %r149 = end %r147
+  %r150 = access [set] %p0
+  %r151 = assume_state %r150 initialized
+  %r152 = end %r150
+  %r153 = return
+}
+
+fun precondition(_:)(let %p0: Bool, set %p1: Void)
+
+fun Int16.leading_zero_bit_count(let %p0: Int16, set %p1: Int)
+
+fun Int.infix==(let %p0: Int, let %p1: Int, set %p2: Bool)
+
+fun Int64.leading_zero_bit_count(let %p0: Int64, set %p1: Int)

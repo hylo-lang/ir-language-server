@@ -1,0 +1,90 @@
+fun P.f.f@set<Self>(let %p0: P<Self>, set %p1: Self, sink %p2: Self, set %p3: Void)
+
+fun P.f.f@inout<Self>(let %p0: P<Self>, inout %p1: Self, sink %p2: Self, set %p3: Void)
+
+fun $<ConformanceDeclaration at generic-given-emitting:8.1>.f.f@set<K>(let %p0: Movable<K>, set %p1: B<K>, sink %p2: B<K>, set %p3: Void) {
+%b0:
+  %r0 = alloca K, #preferred
+  %r1 = property "x" of %p2 as K
+  %r2 = move %r1 to %r0
+  %r3 = property "x" of %p1 as K
+  %r4 = move %r0 to %r3
+  %r5 = access [set] %p3
+  %r6 = assume_state %r5 initialized
+  %r7 = end %r5
+  %r8 = return
+}
+
+fun $<ConformanceDeclaration at generic-given-emitting:8.1>.f.f@inout<K>(let %p0: Movable<K>, inout %p1: B<K>, sink %p2: B<K>, set %p3: Void) {
+%b0:
+  %r0 = alloca K, #preferred
+  %r1 = property "x" of %p2 as K
+  %r2 = move %r1 to %r0
+  %r3 = property "x" of %p1 as K
+  %r4 = move %r0 to %r3
+  %r5 = access [set] %p3
+  %r6 = assume_state %r5 initialized
+  %r7 = end %r5
+  %r8 = return
+}
+
+fun $<ConformanceDeclaration at generic-given-emitting:8.1><K>(let %p0: Movable<K>) let <: P<B<K>> {
+%b0:
+  %r0 = access [let] %p0
+  %r1 = witness_table <K>{$implementation[P.f.f@set for Self: B<K>], $implementation[P.f.f@inout for Self: B<K>]}+[%r0] as P<B<K>>
+  %r2 = access [let] %r1
+  %r3 = yield %r2
+  %r4 = end %r2
+  %r5 = return
+}
+
+fun $implementation[P.f.f@set for Self: B<K>]<K>(let %p0: P<Self>, set %p1: Self, sink %p2: Self, set %p3: Void) {
+%b0:
+  %r0 = witness_table_capture %p0 at 0 as Movable<K>
+  %r1 = place_cast %p1 as set B<K>
+  %r2 = place_cast %p2 as sink B<K>
+  %r3 = type_apply $<ConformanceDeclaration at generic-given-emitting:8.1>.f.f@set<K>
+  %r4 = access [let] %r0
+  %r5 = access [set] %r1
+  %r6 = access [sink] %r2
+  %r7 = access [set] %p3
+  %r8 = apply %r3(%r4, %r5, %r6) => %r7
+  %r9 = return
+}
+
+fun $implementation[P.f.f@inout for Self: B<K>]<K>(let %p0: P<Self>, inout %p1: Self, sink %p2: Self, set %p3: Void) {
+%b0:
+  %r0 = witness_table_capture %p0 at 0 as Movable<K>
+  %r1 = place_cast %p1 as inout B<K>
+  %r2 = place_cast %p2 as sink B<K>
+  %r3 = type_apply $<ConformanceDeclaration at generic-given-emitting:8.1>.f.f@inout<K>
+  %r4 = access [let] %r0
+  %r5 = access [inout] %r1
+  %r6 = access [sink] %r2
+  %r7 = access [set] %p3
+  %r8 = apply %r3(%r4, %r5, %r6) => %r7
+  %r9 = return
+}
+
+fun g<T>(let %p0: P<T>, set %p1: Void) {
+%b0:
+  %r0 = access [set] %p1
+  %r1 = assume_state %r0 initialized
+  %r2 = end %r0
+  %r3 = return
+}
+
+fun main(set %p0: Void) {
+%b0:
+  %r0 = project $<ConformanceDeclaration at Generated:2966.8>[]
+  %r1 = type_apply $<ConformanceDeclaration at generic-given-emitting:8.1><Int>
+  %r2 = access [let] %r0
+  %r3 = project %r1[%r2]
+  %r4 = type_apply g<B<Int>>
+  %r5 = access [let] %r3
+  %r6 = access [set] %p0
+  %r7 = apply %r4(%r5) => %r6
+  %r8 = return
+}
+
+fun $<ConformanceDeclaration at Generated:2966.8>() let <: Movable<Int>
