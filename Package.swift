@@ -9,8 +9,8 @@ let package = Package(
     .executable(name: "ir-language-server", targets: ["ir-language-server"]),
   ],
   dependencies: [
-    // The versions that hylo-language-server uses.
-    .package(url: "https://github.com/ChimeHQ/JSONRPC.git", from: "0.9.0"),
+    // The versions that hylo-language-server uses; later ones of JSONRPC do not support Windows.
+    .package(url: "https://github.com/ChimeHQ/JSONRPC.git", exact: "0.9.0"),
     .package(
       url: "https://github.com/ChimeHQ/LanguageServerProtocol",
       revision: "48ab36295c56c6cc5ba783a37a0c1324fef54ff6"),
