@@ -18,8 +18,10 @@ Both cores must compute the same. Each file of one names its counterpart in the 
 together, with a test in `packages/ir-core/test/model.test.ts`. Then:
 
 ```sh
-(cd packages/ir-core && npm ci && npm test)  # The JavaScript core.
-(cd packages/ir-core && npm run bless)       # Record new results, if they are meant to change.
+npm ci
+npm test                                     # The JavaScript core.
+npm run bless                                # Record new results, if they are meant to change.
+npm run fix                                  # Lint and format; `npm run check` only checks.
 swift test                                   # The Swift core, against the recorded results.
 
 swift build -c release --product ir-core-dump
@@ -55,7 +57,7 @@ of blocks only in labels that are numbers.
 ## Releasing
 
 Set the version in `packages/ir-core/package.json` and `Sources/IRLanguageServer/Server.swift`, run
-`npm install` in `packages/ir-core`, and push a tag of the same version, such as `v0.0.1`. The
+`npm install`, and push a tag of the same version, such as `v0.0.1`. The
 release then holds the server for each platform and the package of the JavaScript core, which clients
 can depend on by its address:
 

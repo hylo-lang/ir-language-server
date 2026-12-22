@@ -46,7 +46,7 @@ export function dump(c: Case): string {
     ),
     // The value found at each of the first columns of each line.
     queries: m.occurrences.map((_, l) =>
-      Array.from({ length: 24 }, (_, i) => m.occurrence(l, i)?.value.index ?? -1)
+      Array.from({ length: 24 }, (_x, i) => m.occurrence(l, i)?.value.index ?? -1)
     ),
     renamings: sampled.map((v) =>
       c.newNames.map((n) => ({
@@ -76,7 +76,7 @@ export function dump(c: Case): string {
         const { lanes, count } = laneLayout(s, limit);
         return { count, lanes: lanes.map((l) => [member.get(l.member), l.index, l.first, l.last]) };
       }),
-      lines: [...s.lineDistance].sort((a, b) => a[0] - b[0]),
+      lines: [...s.lineDistance].toSorted((a, b) => a[0] - b[0]),
       members: s.members.map((x) => ({
         distance: x.distance,
         uses: x.uses.map(position),
@@ -90,7 +90,7 @@ export function dump(c: Case): string {
 export function corpus(): { name: string; dialect: Dialect; text: string }[] {
   const directory = new URL('../conformance/corpus/', import.meta.url);
   return readdirSync(directory)
-    .sort()
+    .toSorted()
     .map((name) => ({
       name,
       dialect: name.includes('.llvm-ir.') ? 'llvm' : 'hylo',

@@ -18,9 +18,6 @@ jobs:
   javascript:
     name: JavaScript core
     runs-on: ubuntu-24.04
-    defaults:
-      run:
-        working-directory: packages/ir-core
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-node@v7.2.0
@@ -30,7 +27,7 @@ jobs:
       - run: npm run check
       - run: npm test
       - name: Check that the package can be packed
-        run: npm pack --dry-run
+        run: npm pack --dry-run --workspace packages/ir-core
 
   lint:
     name: Swift formatting

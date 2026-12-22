@@ -10,9 +10,11 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noImplicitReturns": true,
+    "declaration": true,
+    "isolatedDeclarations": true,
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["src", "test", "../../equivalence"]
+  "include": ["packages/*/src", "packages/*/test", "packages/*/*.ts", "equivalence"]
 }

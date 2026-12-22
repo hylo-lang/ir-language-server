@@ -75,7 +75,8 @@ async function isDetected(i: number): Promise<boolean> {
       'equivalence',
       'conformance',
       'packages/ir-core/src',
-      'packages/ir-core/package.json'
+      'packages/ir-core/package.json',
+      'package.json'
     ]) {
       cpSync(d, join(directory, d), { recursive: true });
     }

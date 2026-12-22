@@ -72,7 +72,7 @@ const lanesWidth = 80;
 const stubLength = 14;
 
 /** The width of the lane column, which is constant so that showing a slice does not move the code. */
-export const columnWidth = lanesWidth + stubLength;
+export const columnWidth: number = lanesWidth + stubLength;
 
 /** The geometry of the lane column on one line. */
 export interface LaneGeometry {
@@ -176,9 +176,19 @@ export function distanceStep(d: number): number {
  * farthest of the forward slice.
  */
 const darkColors = [
-  ...['#5a4bbf', '#6563d9', '#5a7cf0', '#4a9cf2', '#3fc2e6', '#5fe3c9'],
+  '#5a4bbf',
+  '#6563d9',
+  '#5a7cf0',
+  '#4a9cf2',
+  '#3fc2e6',
+  '#5fe3c9',
   '#3fb950',
-  ...['#f5d547', '#f6a93b', '#f07a3a', '#e5533f', '#d23a5c', '#b52f78']
+  '#f5d547',
+  '#f6a93b',
+  '#f07a3a',
+  '#e5533f',
+  '#d23a5c',
+  '#b52f78'
 ];
 
 /** Returns the color of signed distance `d` from the criterion, as `#rrggbb`. */

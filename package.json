@@ -1,0 +1,23 @@
+{
+  "name": "ir-language-server",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "type": "module",
+  "scripts": {
+    "bless": "node packages/ir-core/test/bless.ts",
+    "build": "npm run build --workspaces",
+    "check": "oxfmt --check && oxlint",
+    "fix": "oxlint --fix && oxfmt",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "tsdown": "^0.23.11",
+    "vitest": "^5.1.2"
+  }
+}

@@ -2,7 +2,7 @@ import { corpus, dump, type Case } from '../../../equivalence/dump.ts';
 import { generate } from '../../../equivalence/generate.ts';
 
 /** Where the cases and what the core computes about them are recorded, for both cores to check. */
-export const goldenFile = new URL('../../../conformance/expected.jsonl', import.meta.url);
+export const goldenFile: URL = new URL('../../../conformance/expected.jsonl', import.meta.url);
 
 /** Returns the recorded lines: a case and its description, as an array. */
 export function goldens(): string {

@@ -26,13 +26,13 @@ export class Slice {
   readonly criterion: IRValue;
 
   /** The signed distance of each value of the slice; see `SliceMember.distance`. */
-  readonly distance = new Map<IRValue, number>();
+  readonly distance: Map<IRValue, number> = new Map();
 
   /**
    * The signed distance of each line of the slice: the distance of the nearest use or definition it
    * contains, forward distances taking precedence, 0 for the criterion's definition.
    */
-  readonly lineDistance = new Map<number, number>();
+  readonly lineDistance: Map<number, number> = new Map();
 
   /** The values of the slice, the criterion first. */
   readonly members: SliceMember[];
