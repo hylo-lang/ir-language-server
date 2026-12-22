@@ -51,3 +51,14 @@ block of a function whose entry block has no label, and new names that are numbe
 
 Renaming an LLVM block makes a `.llvm-ir.expected` file fail: the compiler's tests ignore the names
 of blocks only in labels that are numbers.
+
+## Releasing
+
+Set the version in `packages/ir-core/package.json` and `Sources/IRLanguageServer/Server.swift`, run
+`npm install` in `packages/ir-core`, and push a tag of the same version, such as `v0.0.1`. The
+release then holds the server for each platform and the package of the JavaScript core, which clients
+can depend on by its address:
+
+```sh
+npm install https://github.com/hylo-lang/ir-language-server/releases/download/v0.0.1/hylo-lang-ir-core-0.0.1.tgz
+```
