@@ -1,14 +1,13 @@
 import { expect, test } from 'vitest';
+import { IRModule, Slice } from '../src/index.ts';
 import {
-  IRModule,
-  Slice,
   columnWidth,
   distanceColor,
   distanceStep,
   laneGeometry,
   laneSVG,
   sliceView
-} from '../src/index.ts';
+} from '../src/view.ts';
 
 const text =
   'fun f(let %p0: S) {\n%b0:\n  %r0 = access [let] %p0\n  %r1 = end %r0\n  %r2 = end %p0\n}';
