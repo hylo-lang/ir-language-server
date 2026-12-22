@@ -4,13 +4,13 @@ Def-use analysis of the IR that the Hylo compiler prints, both Hylo IR and LLVM 
 definition, find references, highlight, hover, rename, and program slices with the lanes to draw
 them.
 
-| Path                                                     | Contents                                                                  |
-| -------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `packages/ir-core`                                       | The core in TypeScript, for VS Code and the website. No dependencies.     |
-| `Sources/IRCore`                                         | The same core in Swift, for native binaries.                              |
-| `Sources/IRLanguageServer`, `Sources/ir-language-server` | The language server, over standard input and output.                      |
-| `conformance`                                            | IR printed by the compiler, and results recorded for both cores to check. |
-| `equivalence`                                            | Comparison of the cores on random texts.                                  |
+| Path                                                     | Contents                                                                                                    |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `packages/ir-core`                                       | The core in TypeScript, for VS Code and the website, and the drawing of slices they share. No dependencies. |
+| `Sources/IRCore`                                         | The same core in Swift, for native binaries.                                                                |
+| `Sources/IRLanguageServer`, `Sources/ir-language-server` | The language server, over standard input and output.                                                        |
+| `conformance`                                            | IR printed by the compiler, and results recorded for both cores to check.                                   |
+| `equivalence`                                            | Comparison of the cores on random texts.                                                                    |
 
 ## Two cores
 

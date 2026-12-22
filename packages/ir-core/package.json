@@ -1,6 +1,6 @@
 {
   "name": "@hylo-lang/ir-core",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Def-use analysis of Hylo IR and LLVM IR text",
   "type": "module",
   "license": "Apache-2.0",
@@ -8,9 +8,6 @@
     "type": "git",
     "url": "git+https://github.com/hylo-lang/ir-language-server.git",
     "directory": "packages/ir-core"
-  },
-  "engines": {
-    "node": ">=24"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -26,7 +23,7 @@
   "sideEffects": false,
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "check": "tsc -p . && prettier --check . ../../equivalence ../../README.md ../../.github",
+    "check": "tsc -p . && prettier --check --ignore-path ../../.gitignore . ../../equivalence ../../README.md ../../.github",
     "prepack": "npm run build",
     "test": "node --test test/*.test.ts",
     "bless": "node test/bless.ts"

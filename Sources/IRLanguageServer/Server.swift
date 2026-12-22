@@ -215,7 +215,7 @@ private let initializationResponse: InitializationResponse = {
   c.hoverProvider = .optionA(true)
   c.renameProvider = .optionB(RenameOptions(prepareProvider: true))
   return .init(
-    capabilities: c, serverInfo: ServerInfo(name: "ir-language-server", version: "0.0.1"))
+    capabilities: c, serverInfo: ServerInfo(name: "ir-language-server", version: "0.0.2"))
 }()
 
 /// Returns the dialect of the document at `uri`, whose language the client identifies as
