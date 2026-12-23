@@ -42,8 +42,8 @@ The dialect is LLVM IR if the client's language identifier starts with `llvm`, o
 named `*.ll`, `*.llvm-ir.expected` or `*.llvm-ir.observed`; it is Hylo IR otherwise.
 
 Besides the standard requests, `hylo/irSlice` takes a `textDocument`, a `position` and optionally
-`maxLanes`, and returns what `Sources/IRLanguageServer/SliceRequest.swift` describes. Slices follow
-def-use edges only, not memory.
+`maxLanes`, and returns what [SliceRequest.swift](Sources/IRLanguageServer/SliceRequest.swift)
+describes. Slices follow def-use edges only, not memory.
 
 ## Renaming
 
